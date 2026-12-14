@@ -1,0 +1,23 @@
+[Unit]
+Description=Instabox hello bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bot
+Group=bot
+WorkingDirectory=/opt/instabox-bot
+EnvironmentFile=/opt/instabox-bot/.env
+ExecStart=/opt/instabox-bot/.venv/bin/python -u main.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
